@@ -7,7 +7,9 @@ class Rechner:
     def erkennen(self):  
         tmp = ""      
         self.rechnung = self.rechnung.replace(" ", "")
-        while(self.rechnung.count("\\cdot") != 0 or self.rechnung.count("+") != 0):
+        while(self.rechnung.count("\\cdot") != 0 or
+               self.rechnung.count("+") != 0 or
+               self.rechnung.count("\\rangle") != 0):
             if(self.rechnung.count("\\cdot") != 0):                               
                 tmp = self.Erkennungsversuch(self.rechnung.split("\\cdot",2), "\\cdot")
                 match tmp:
@@ -21,11 +23,12 @@ class Rechner:
                         tmp = Vektorrechner.Vektormal(v1, v2)
                     case _:
                         self.temp = tmp[0] + "\\cdot" + tmp[1]
+            elif(self.rechnung.count("\\rangle") != 0):
+                print([self.rechnung[self.rechnung.find("\\langle")+8:self.rechnung.find("\\end{array}\\right)"),self.rechnung[self.rechnung.find("\\end{array}\\right)")+20:]]], "\\rangle")
+                tmp = self.Erkennungsversuch([self.rechnung[self.rechnung.find("\\langle")+8:self.rechnung.find("\\end{array}\\right)"),self.rechnung[self.rechnung.find("\\end{array}\\right)")+20:]]], "\\rangle")
+                
             elif(self.rechnung.count("+") != 0):
-                print(self.Erkennungsversuch(self.rechnung.split("+",2), "+"))
                 tmp = Vektorrechner.Vektorplus(self.Erkennungsversuch(self.rechnung.split("+",2), "+"))
-            else:
-                return 0
             if self.temp != "":
                 self.rechnung = self.rechnung.replace(self.temp, self.ConvertToLatex(tmp)) 
             else:
