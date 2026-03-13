@@ -14,7 +14,7 @@ class Rechner:
                 tmp = self.Erkennungsversuch(self.rechnung.split("\\cdot",2), "\\cdot")
                 match tmp:
                     case [v1, v2] if isinstance(v1, Vektor) and isinstance(v2, Vektor):
-                        tmp = Vektorrechner.Skalarprodukt(v1, v2)
+                        tmp = Vektorrechner.Skalarprodukt(tmp)
                     case [v1, v2] if isinstance(v1, int) and isinstance(v2, int):
                         tmp = v1 * v2
                     case [v1, v2] if isinstance(v1, Vektor) and isinstance(v2, int):
@@ -24,9 +24,7 @@ class Rechner:
                     case _:
                         self.temp = tmp[0] + "\\cdot" + tmp[1]
             elif(self.rechnung.count("\\rangle") != 0):
-                print([self.rechnung[self.rechnung.find("\\langle")+8:self.rechnung.find("\\end{array}\\right)"),self.rechnung[self.rechnung.find("\\end{array}\\right)")+20:]]], "\\rangle")
-                tmp = self.Erkennungsversuch([self.rechnung[self.rechnung.find("\\langle")+8:self.rechnung.find("\\end{array}\\right)"),self.rechnung[self.rechnung.find("\\end{array}\\right)")+20:]]], "\\rangle")
-                
+                tmp = Vektorrechner.Skalarprodukt(self.Erkennungsversuch([self.rechnung[self.rechnung.find("\\langle") + 7:self.rechnung.find("\\end{array}\\right)") + 18], self.rechnung[self.rechnung.find("\\end{array}\\right)") + 18:self.rechnung.find("\\rangle")]], "\\rangle"))
             elif(self.rechnung.count("+") != 0):
                 tmp = Vektorrechner.Vektorplus(self.Erkennungsversuch(self.rechnung.split("+",2), "+"))
             if self.temp != "":
