@@ -24,6 +24,8 @@ class Rechner:
                     case _:
                         self.temp = tmp[0] + "\\cdot" + tmp[1]
             elif(self.rechnung.count("\\rangle") != 0):
+                print(Rechner(self.rechnung[self.rechnung.find("\\langle") + 7:self.rechnung.find("\\rangle")]).ergebnis)
+                #print(Rechner(self.rechnung[self.rechnung.find("\\langle") + 7:self.rechnung.find("\\end{array}\\right)") + 18]).ergebnis)
                 tmp = Vektorrechner.Skalarprodukt(self.Erkennungsversuch([self.rechnung[self.rechnung.find("\\langle") + 7:self.rechnung.find("\\end{array}\\right)") + 18], self.rechnung[self.rechnung.find("\\end{array}\\right)") + 18:self.rechnung.find("\\rangle")]], "\\rangle"))
             elif(self.rechnung.count("+") != 0):
                 tmp = Vektorrechner.Vektorplus(self.Erkennungsversuch(self.rechnung.split("+",2), "+"))
@@ -37,9 +39,9 @@ class Rechner:
             case o if isinstance(o, int):
                 return str(o)
             case o if isinstance(o, Vektor):
-                erg = "\\left(\\begin{array}{c} "
+                erg = "\\left(\\begin{array}{c}"
                 for i in range(o.Dimension):
-                    erg += str(o.Zahlen[i]) + " \\\\\n"
+                    erg += str(o.Zahlen[i]) + "\\\\"
                 erg += "\\end{array}\\right)"
                 return erg
     def Erkennungsversuch(self, sa, rechenzeichen):
@@ -52,6 +54,7 @@ class Rechner:
                     erg.append(Vektor([int(x) for x in(s[22:s.find("\\end{array}\\right)")].split("\\\\"))]))
                     if not s.endswith("\\end{array}\\right)") and s.count("\\end{array}\\right)") != 2:                        
                         self.temp = sa[0] + rechenzeichen + sa[1]
+        print(erg)
         return erg 
     def __init__(self, s:str):
         self.rechnung = s
